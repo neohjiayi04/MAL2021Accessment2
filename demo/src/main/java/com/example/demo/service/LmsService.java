@@ -48,8 +48,18 @@ public class LmsService {
         return studentRepository.existsById(studentId);
     }
 
-    // Get enrollments by student ID (used by controller F1)
-    public List<Enrollment> getEnrollmentsByStudentId(Long studentId) {
-        return enrollmentRepository.findByStudentId(studentId);
+    // Get all courses (for populating the dropdown)
+    public List<Course> getAllCourses() {
+        return courseRepository.findAll();
+    }
+
+    // Check if course exists
+    public boolean courseExists(Long courseId) {
+        return courseRepository.existsById(courseId);
+    }
+
+    // Get all active students enrolled in a specific course
+    public List<Student> getStudentsByCourse(Long courseId) {
+        return studentRepository.findActiveStudentsByCourseId(courseId);
     }
 }

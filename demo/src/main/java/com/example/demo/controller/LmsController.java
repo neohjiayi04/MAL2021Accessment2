@@ -1,5 +1,6 @@
 package com.example.demo.controller;
 
+import com.example.demo.model.Course;
 import com.example.demo.model.Enrollment;
 import com.example.demo.model.Instructor;
 import com.example.demo.model.Student;
@@ -34,7 +35,7 @@ public class LmsController {
             return ResponseEntity.status(HttpStatus.NOT_FOUND)
                     .body(Map.of("error", "Student " + studentId + " not found"));
         }
-        return ResponseEntity.ok(lmsService.getEnrollmentsByStudentId(studentId));
+        return ResponseEntity.ok(lmsService.getEnrollmentByStudentId(studentId));
     }
 
     // F2 – Get all active students
@@ -58,6 +59,21 @@ public class LmsController {
     @GetMapping("/instructors/no-enrollments")
     public ResponseEntity<List<Instructor>> getInstructorsWithNoEnrollments() {
         return ResponseEntity.ok(lmsService.getInstructorsWithNoEnrollments());
+    }
+
+    // Get students enrolled in a specific course
+    @GetMapping("/courses")
+    public ResponseEntity<List<Course>> getAllCourses() {
+        return ResponseEntity.ok(lmsService.getAllCourses());
+    }
+
+    @GetMapping("/courses/{courseId}/students")
+    public ResponseEntity<?> getStudentsByCourse(@PathVariable Long courseId) {
+        if (!lmsService.courseExists(courseId)) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                    .body(Map.of("error", "Course " + courseId + " not found"));
+        }
+        return ResponseEntity.ok(lmsService.getStudentsByCourse(courseId));
     }
 
     // Health check
