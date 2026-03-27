@@ -11,54 +11,6 @@ import java.awt.event.KeyEvent;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-/**
- * ═══════════════════════════════════════════════════════════════
- * USABILITY TEST PLAN
- * ═══════════════════════════════════════════════════════════════
- *
- * Method: Think-Aloud Protocol (3 participants, ~15 minutes each)
- *
- * Tasks given to participants:
- *  T1 – Launch the app and find how many students are active
- *  T2 – Find the student named "Emma" using the search box
- *  T3 – Refresh the data without using the mouse
- *  T4 – Identify what happens when the server is unavailable
- *  T5 – Sort the list alphabetically by name
- *
- * ═══════════════════════════════════════════════════════════════
- * USABILITY FINDINGS AND MODIFICATIONS
- * ═══════════════════════════════════════════════════════════════
- *
- * Finding 1 (Participants 1 & 2):
- *   Users did not know the app was loading data — no feedback shown.
- *   Modification: Added status bar at the bottom showing "Loading..."
- *   and disabled the Refresh button while loading is in progress.
- *
- * Finding 2 (Participant 3):
- *   Error was shown as a blocking popup dialog — users found it annoying.
- *   Modification: Replaced JOptionPane dialog with an inline red error
- *   banner that the user can dismiss with an X button.
- *
- * Finding 3 (Participant 1):
- *   No way to search for a specific student in a large list.
- *   Modification: Added a live search/filter text field above the table
- *   that filters results as the user types.
- *
- * Finding 4 (Participant 2):
- *   Users could not see how many students were displayed.
- *   Modification: Added a "Showing N student(s)" count label that
- *   updates automatically when the filter is applied.
- *
- * Finding 5 (Participants 1 & 3):
- *   No keyboard shortcut for refresh — users expected one.
- *   Modification: Registered F5 as a global keyboard shortcut
- *   to trigger the refresh action.
- *
- * Finding 6 (Participant 2):
- *   Table columns were not obviously sortable.
- *   Modification: Enabled TableRowSorter so clicking any column
- *   header sorts the table ascending or descending.
- */
 @DisplayName("LMS GUI Usability Tests")
 public class GuiTest {
 

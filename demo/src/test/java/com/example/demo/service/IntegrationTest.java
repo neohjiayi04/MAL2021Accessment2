@@ -54,7 +54,7 @@ public class IntegrationTest {
                 new Enrollment(student, course, LocalDate.of(2024, 1, 10), true));
 
         // Act
-        List<Enrollment> result = lmsService.getEnrollmentsByStudentId(student.getId());
+        List<Enrollment> result = lmsService.getEnrollmentByStudentId(student.getId());
 
         // Assert
         assertNotNull(result);

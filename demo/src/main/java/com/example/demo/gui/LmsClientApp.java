@@ -83,7 +83,7 @@ public class LmsClientApp extends JFrame {
         titlePanel.add(titleLabel);
         titlePanel.add(subtitleLabel);
 
-        refreshBtn = makeButton("Refresh (F5)", ACCENT, Color.WHITE);
+        refreshBtn = makeButton("Refresh (F5)");
         refreshBtn.addActionListener(e -> refresh());
 
         header.add(titlePanel, BorderLayout.CENTER);
@@ -141,7 +141,7 @@ public class LmsClientApp extends JFrame {
             }
         });
 
-        showAllBtn = makeButton("Show All", new Color(99, 102, 241), Color.WHITE);
+        showAllBtn = makeButton("Show All");
         showAllBtn.setToolTipText("Show all active students");
         showAllBtn.addActionListener(e -> {
             courseDropdown.setSelectedIndex(0);
@@ -274,7 +274,7 @@ public class LmsClientApp extends JFrame {
             courseDropdown.removeAllItems();
             courseIdList.clear();
 
-            courseDropdown.addItem("— All Active Students —");
+            courseDropdown.addItem("All Active Students");
             courseIdList.add(new String[]{"0", ""});
 
             for (String[] course : courses) {
@@ -464,11 +464,9 @@ public class LmsClientApp extends JFrame {
     }
 
     // ── UI helpers ────────────────────────────────────────────────────────────
-    private JButton makeButton(String text, Color bg, Color fg) {
+    private JButton makeButton(String text) {
         JButton btn = new JButton(text);
         btn.setFont(new Font("Segoe UI", Font.BOLD, 12));
-        btn.setBackground(bg);
-        btn.setForeground(fg);
         btn.setFocusPainted(false);
         btn.setBorder(new EmptyBorder(8, 14, 8, 14));
         btn.setOpaque(true);

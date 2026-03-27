@@ -38,7 +38,7 @@ public class UnitTest {
 
     //f1
     @Test
-    void testGetEnrollmentsByStudentId() {
+    void testGetEnrollmentByStudentId() {
         //arrange
         Student student = new Student("Emma Thompson", "emma@student.com");
         Instructor instructor = new Instructor("Alice Johnson", "alice@lms.com");
